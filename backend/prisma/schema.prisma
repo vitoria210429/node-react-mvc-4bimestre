@@ -12,14 +12,6 @@ datasource db {
   provider = "mysql"
 }
 
-model Aluno{
-  id    Int     @id @default(autoincrement())
-  nome  String  @db.VarChar(100)
-  turma String  @db.VarChar(20)
-
-  @@map("alunos")
-}
-
 model Usuario{
   id        String    @id @default(uuid()) @db.VarChar(36) 
   nome      String    @db.VarChar(100) 
@@ -29,4 +21,17 @@ model Usuario{
   updated   DateTime  @updatedAt 
 
   @@map("usuarios")
+}
+
+model Filme {
+  id             Int      @id @default(autoincrement())
+  titulo         String   @db.VarChar(150)
+  genero         String   @db.VarChar(50)
+  anoLancamento  Int
+  diretor        String   @db.VarChar(100)
+  sinopse        String   @db.Text
+  created        DateTime @default(now())
+  updated        DateTime @updatedAt
+
+  @@map("filmes")
 }

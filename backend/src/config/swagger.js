@@ -4,10 +4,10 @@ const swaggerOptions = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Sistema de alunos",
+      title: "Catálogo de Filmes",
       version: "1.0.0",
       description:
-        "Documentação de API de alunos com Node.js, Express e rotas protegidas por token"
+        "API REST com CRUD de filmes e autenticação JWT"
     },
     servers: [
       {
