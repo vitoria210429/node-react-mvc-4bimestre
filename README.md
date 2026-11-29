@@ -4,16 +4,19 @@ Projeto desenvolvido para a AV1 e AV2 do 4º bimestre. Utiliza Node.js, Express,
 
 ## Backend
 
+O backend depende de um servidor MySQL/MariaDB em execução e de um banco de dados já criado. Configure as credenciais reais em `backend/.env`; o arquivo `.env.example` contém apenas valores de exemplo.
+
 ```powershell
 cd backend
-cp .env.example .env
+Copy-Item .env.example .env
+# Edite .env e configure DATABASE_URL e TOKEN_SECRETO
 npm install
 npx prisma generate
 npx prisma migrate deploy
 npm run dev
 ```
 
-Configure `DATABASE_URL` e `TOKEN_SECRETO` no arquivo `.env`. API: `http://localhost:3000`. Documentação Swagger: `http://localhost:3000/api-docs`.
+O banco indicado em `DATABASE_URL` precisa existir antes de executar as migrações. A API só começa a escutar depois de conectar ao banco. API: `http://localhost:3000`; teste a listagem em `http://localhost:3000/filmes`. Documentação Swagger: `http://localhost:3000/api-docs`.
 
 ## Frontend
 
@@ -23,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Acesse `http://localhost:5173`.
+Acesse `http://localhost:5173`. Por padrão, o frontend chama `http://localhost:3000`; para usar outro endereço, defina `VITE_API_URL` no ambiente do Vite.
 
 ## Endpoints principais
 

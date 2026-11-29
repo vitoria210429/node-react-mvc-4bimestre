@@ -24,8 +24,11 @@ function App() {
     try {
       const resposta = await api.get("/filmes");
       setFilmes(resposta.data);
-    } catch {
-      setErro("Falha de comunicação com a API.");
+    } catch (erroApi) {
+      setErro(
+        erroApi.response?.data?.message
+          || "Falha de comunicação com a API. Verifique se o backend está em execução em http://localhost:3000."
+      );
     } finally {
       setCarregando(false);
     }

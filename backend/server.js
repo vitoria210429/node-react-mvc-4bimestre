@@ -37,9 +37,9 @@ try {
     console.log(`Servidor rodando em http://localhost:${port}`);
   });
 } catch (error) {
-  console.error("Erro ao conectar banco ao banco: ", error.message);
+  console.error("Erro ao conectar ao banco de dados:", error.message);
 
   await prisma.$disconnect();
 
-  process.exitCode = -1;
+  process.exitCode = 1;
 }
